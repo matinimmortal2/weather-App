@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>نمایش وضعیت آب و هوا</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <div class="title">آب و هوای امروز</div>
+        <div class="status">نام شهر را وارد کنید</div>
+      </div>
+      <span class="badge">نسخه نمایشی</span>
+    </header>
+
+    <form id="weather-form">
+      <input type="text" name="city" placeholder="مثلاً تهران" autocomplete="off" required>
+      <button type="submit">نمایش</button>
+    </form>
+
+    <section class="card" aria-live="polite">
+      <div class="city-row">
+        <div>
+          <div class="city-name" id="city-name">—</div>
+          <div class="status" id="weather-status">وضعیت نمایش داده می‌شود</div>
+        </div>
+        <div class="temp" id="temperature">--°</div>
+      </div>
+      <div class="pill" id="extra-pill">احساس واقعی: --°</div>
+      <div class="placeholder">
+        فعلاً از داده‌های ساختگی استفاده می‌کنیم. بعداً به API وصل می‌شود.
+      </div>
+    </section>
+
+    <p class="footer">طراحی سبک، آماده استفاده روی موبایل</p>
+  </main>
+
+  <script>
+    // Placeholder interactivity without API: just mirrors the entered city.
+    const form = document.getElementById("weather-form");
+    const cityName = document.getElementById("city-name");
+    const weatherStatus = document.getElementById("weather-status");
+    const temperature = document.getElementById("temperature");
+    const extraPill = document.getElementById("extra-pill");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const city = data.get("city")?.toString().trim();
+      if (!city) return;
+
+      // Mock values for now; swap with real API response later.
+      const mockTemp = "23°";
+      const mockFeelsLike = "21°";
+      const mockStatus = "آفتابی با ابر پراکنده";
+
+      cityName.textContent = city;
+      weatherStatus.textContent = mockStatus;
+      temperature.textContent = mockTemp;
+      extraPill.textContent = `احساس واقعی: ${mockFeelsLike}`;
+    });
+  </script>
+</body>
+</html>
+
